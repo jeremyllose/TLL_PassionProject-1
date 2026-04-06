@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bdrsdnumkmmn"]
+
+[ext_resource type="Script" uid="uid://dk8iwfposro38" path="res://ScriptsFolder/librarian_controller.gd" id="1_i8dnu"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gw48j"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_q8vb1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_i8dnu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gw48j"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gw48j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q8vb1"]
+
+[node name="Node3D" type="Node3D" unique_id=867284266]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=427571041]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2020347094]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=749526178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0125127, 0)
+script = ExtResource("1_i8dnu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1657026933]
+mesh = SubResource("CapsuleMesh_gw48j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=967541023]
+shape = SubResource("CapsuleShape3D_q8vb1")
+
+[node name="CameraPivot" type="Camera3D" parent="CharacterBody3D" unique_id=1681391162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CharacterBody3D/CameraPivot" unique_id=688914945]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+spring_length = 4.5
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CameraPivot/SpringArm3D" unique_id=1613316748]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.08715574, 0, -0.08715574, 0.9961947, 0, 1, 4.5)
+keep_aspect = 0
+current = true
+
+[node name="InteractRay" type="RayCast3D" parent="CharacterBody3D/CameraPivot/SpringArm3D/Camera3D" unique_id=1906994345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+target_position = Vector3(0, -1, -10)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=645410596]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, -10.738541, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=960502405]
+mesh = SubResource("BoxMesh_i8dnu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1776546975]
+shape = SubResource("BoxShape3D_gw48j")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=833446699 groups=["book"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5177399, -5.438015)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=854141623]
+mesh = SubResource("BoxMesh_gw48j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=62361145]
+shape = SubResource("BoxShape3D_q8vb1")
